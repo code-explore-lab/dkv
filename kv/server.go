@@ -60,6 +60,9 @@ func (kv *KvServer) Put(req *PutReq, reply *PutResp) {
 	}
 }
 
+//	type Handler interface {
+//		ServeHTTP(ResponseWriter, *Request)
+//	}
 func (kv *KvServer) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /get", func(w http.ResponseWriter, r *http.Request) {
